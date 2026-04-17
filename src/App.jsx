@@ -151,7 +151,7 @@ function App() {
           </AnimatePresence>
         </header>
 
-        <main style={{ display: 'grid', gridTemplateColumns: 'minmax(350px, 1fr) 2fr', gap: '40px' }}>
+        <main className="main-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '30px' }}>
           {/* Left Column: Configuration */}
           <motion.div 
             initial={{ opacity: 0, x: -20 }}

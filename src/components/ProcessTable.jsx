@@ -47,11 +47,11 @@ const ProcessTable = ({ results }) => {
             </div>
 
             {/* Average Metrics Cards */}
-            <div style={{ display: 'flex', gap: '20px', marginTop: '30px' }}>
+            <div className="metrics-container" style={{ display: 'flex', gap: '20px', marginTop: '30px', flexWrap: 'wrap' }}>
                 <motion.div 
                     whileHover={{ y: -5 }}
                     className="glass-card" 
-                    style={{ flex: 1, padding: '20px', background: 'rgba(77, 238, 225, 0.05)', border: '1px solid rgba(77, 238, 225, 0.1)' }}
+                    style={{ flex: '1 1 300px', padding: '20px', background: 'rgba(77, 238, 225, 0.05)', border: '1px solid rgba(77, 238, 225, 0.1)' }}
                 >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-dim)', marginBottom: '10px' }}>
                         <Clock4 size={14} color="var(--electric-blue)" />
@@ -63,7 +63,7 @@ const ProcessTable = ({ results }) => {
                 <motion.div 
                     whileHover={{ y: -5 }}
                     className="glass-card" 
-                    style={{ flex: 1, padding: '20px', background: 'rgba(255, 77, 77, 0.05)', border: '1px solid rgba(255, 77, 77, 0.1)' }}
+                    style={{ flex: '1 1 300px', padding: '20px', background: 'rgba(255, 77, 77, 0.05)', border: '1px solid rgba(255, 77, 77, 0.1)' }}
                 >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-dim)', marginBottom: '10px' }}>
                         <Timer size={14} color="var(--neon-coral)" />
@@ -72,6 +72,7 @@ const ProcessTable = ({ results }) => {
                     <h2 style={{ margin: 0, fontSize: '2rem', color: 'var(--neon-coral)', fontWeight: '800' }}>{avgWt}<small style={{ fontSize: '0.8rem', marginLeft: '2px', opacity: 0.7 }}>ms</small></h2>
                 </motion.div>
             </div>
+
         </div>
     );
 };

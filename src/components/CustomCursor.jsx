@@ -4,6 +4,7 @@ import { motion, useSpring, useMotionValue } from 'framer-motion';
 
 const CustomCursor = () => {
     const [isHovering, setIsHovering] = useState(false);
+    const [isTouchDevice, setIsTouchDevice] = useState(false);
     
     // Smooth motion values
     const cursorX = useMotionValue(-100);
@@ -14,6 +15,9 @@ const CustomCursor = () => {
     const springY = useSpring(cursorY, springConfig);
 
     useEffect(() => {
+        // Detect touch capability
+        setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+
         const moveCursor = (e) => {
             cursorX.set(e.clientX);
             cursorY.set(e.clientY);
@@ -33,6 +37,8 @@ const CustomCursor = () => {
             window.removeEventListener('mouseover', checkHover);
         };
     }, [cursorX, cursorY]);
+
+    if (isTouchDevice) return null;
 
     return (
         <>

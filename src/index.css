@@ -180,3 +180,34 @@ button:active {
   background: rgba(255, 255, 255, 0.05);
   border-color: var(--glass-highlight);
 }
+
+/* Responsiveness Breaks */
+@media (max-width: 1024px) {
+  h1 { font-size: 2.5rem !important; }
+  .bg-glow { width: 400px; height: 400px; }
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto !important; } /* Restore cursor for non-touch dev tools/stylus */
+  * { cursor: auto !important; }
+  
+  .glass-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  h1 { font-size: 2rem !important; }
+  p { font-size: 0.9rem !important; }
+
+  .custom-table th, .custom-table td {
+    padding: 12px 8px;
+    font-size: 0.8rem;
+  }
+
+  .bg-glow { opacity: 0.1; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.75rem !important; }
+  .bg-glow { display: none; } /* Better performance on very low end */
+}
